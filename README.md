@@ -1,2 +1,2 @@
 # leetocde
-qquestions
+questions
