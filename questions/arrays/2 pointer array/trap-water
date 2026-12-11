@@ -1,0 +1,24 @@
+public int trap(int[] height) { //leetcode 42
+    int left = 0, right = height.length - 1; //moving pointers
+    int leftMax = 0, rightMax = 0; //to store the maximum height of the left and right pointers
+    int water = 0;
+
+    while (left < right) {
+        if (height[left] < height[right]) { //if left pointer is smaller than right pointer 
+            if (height[left] >= leftMax) { //if the current height of the left pointer is greater than or equal to the maximum height of the left pointer then we update the maximum height of the left pointer
+                leftMax = height[left];  //update the maximum height of the left pointer        
+            } else {
+                water += leftMax - height[left]; //if the current height is less, add the already stored value of left max to the water variable and subtract the current height of the left pointer from it to get the amount of water that can be trapped at that position
+            }
+            left++;
+        } else { //if right pointer is smaller or equals to left pointer
+            if (height[right] >= rightMax) { //if the current height of the right pointer is greater than or equal to the maximum height of the right pointer then we update the maximum height of the right pointer
+                rightMax = height[right];//update the maximum height of the right pointer
+            } else {
+                water += rightMax - height[right];//if the current height is less, add the already stored value of right max to the water variable and subtract the current height of the right pointer from it to get the amount of water that can be trapped at that position
+            }
+            right--;
+        }
+    }
+    return water;
+}

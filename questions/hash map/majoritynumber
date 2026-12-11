@@ -1,0 +1,22 @@
+class Solution { //leetcode 169
+    public int majorityElement(int[] nums) {
+        int times=nums.length/2; //condition for majority element: element should be present  n/2 times, n size of the array
+        Map<Integer, Integer> seen = new HashMap<>();
+        for(int i=0;i<nums.length;i++)
+        {
+            if(seen.containsKey(nums[i]))
+            {
+                seen.put(nums[i],seen.get(nums[i])+1);//getnum returns count, so if found increase count
+            }
+            else
+            {
+                seen.put(nums[i],1);//if not found, insert element and count is 1
+            }
+            if(seen.get(nums[i])>times)//chech number of times the element is present in the map, if greater than n/2 then return that element
+            {
+                return nums[i];
+            }
+        }
+        return -1;
+    }
+}

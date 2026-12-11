@@ -1,0 +1,16 @@
+//leetcode 167
+class Solution {
+    public int[] twoSum(int[] numbers, int target) {
+
+    Map<Integer, Integer> seen = new HashMap<>();//first Integer stores the number and second Integer stores the index of that number
+    for (int i = 0; i < numbers.length; i++) {
+        int need = target - numbers[i]; //sum of two numbers = target, so we need to find the other number which is target - nums[i]
+        if (seen.containsKey(need)) {//so if seen contains the other number then we can return the index of that number and the current index
+            return new int[]{seen.get(need)+1, i+1};//get returns the index of the other number which is stored in the map //contains checks if the map contains the other number
+        }
+        seen.put(numbers[i], i);//if we don't find the other number then we add the current number and its index to the map //put adds the number and its index to the map
+    }
+    return new int[]{};
+    }
+}
+//just return i+1 becuase one indexed array

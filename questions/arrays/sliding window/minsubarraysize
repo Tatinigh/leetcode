@@ -1,0 +1,27 @@
+//leetcode 209. Minimum Size Subarray Sum
+class Solution {
+    public int minSubArrayLen(int target, int[] nums) {
+        int left=0;
+        int min=Integer.MAX_VALUE;
+        int sum=0;
+        for(int right=0;right<nums.length;right++)
+        {
+            sum+=nums[right];//add the right element to sum
+            while(sum>=target)//if sum is greater than or equal to target, we will keep moving the left pointer to the right
+            {
+                min=Math.min(min,right-left+1);//update the min length of subarray
+                sum-=nums[left];//remove the left element from sum
+                left++;
+            }
+        }
+        if(min==Integer.MAX_VALUE)//if min is still Integer.MAX_VALUE, it means we didn't find any subarray with sum greater than or equal to target
+        {
+            return 0;
+        }
+        else{
+            return min;
+        }
+        
+    }
+}
+//variable length sliding window approach is used here, we keep moving the right pointer to the right and keep adding the elements to sum, if sum is greater than or equal to target, we will keep moving the left pointer to the right and update the min length of subarray.
