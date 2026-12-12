@@ -1,0 +1,13 @@
+//leetcode 242. Valid Anagram
+class Solution {
+    public boolean isAnagram(String s, String t) {
+        if(s.length()!=t.length()) //anagram has the same letters rearranged, so length should be same, if not return false
+        {
+            return false;
+        }
+        char[]a=s.toCharArray();
+        char[]b=t.toCharArray();
+        Arrays.sort(a);
+        Arrays.sort(b);
+        return Arrays.equals(a,b);
+    }
